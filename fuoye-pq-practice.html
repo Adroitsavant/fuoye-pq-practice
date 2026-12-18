@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FUOYE PQ Practice</title>
+<meta name="claude:search" content="A past-questions practice quiz for FUOYE 100-level courses: BIO 101, MTH 101, PHY 101, CHM 101, COS 101 and GST 101. Pick a course, answer multiple-choice questions, see explanations, and review missed and correct answers. Looks like a simple exam-prep study app.">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14231c;--mute:#5a6b62;--line:#d5ded9;--main:#0f6b4a;--main-ink:#fff;--ok:#0f6b4a;--okbg:#dff2e8;--bad:#b3261e;--badbg:#fbe3e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1612;--card:#17221c;--ink:#e6efe9;--mute:#9bb0a4;--line:#2b3a32;--main:#4fc08d;--main-ink:#06130d;--ok:#4fc08d;--okbg:#17382a;--bad:#ff8a80;--badbg:#3d1f1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1612;--card:#17221c;--ink:#e6efe9;--mute:#9bb0a4;--line:#2b3a32;--main:#4fc08d;--main-ink:#06130d;--ok:#4fc08d;--okbg:#17382a;--bad:#ff8a80;--badbg:#3d1f1d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font:700 26px/1.2 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+h2{font:700 20px/1.3 Georgia,serif;margin:0 0 12px}
+p{margin:0 0 12px}
+.mute{color:var(--mute);font-size:14px}
+.bar{display:flex;gap:8px;margin:14px 0}
+.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--main);color:var(--main-ink);border-color:var(--main)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.course{text-align:left;padding:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.course b{display:block;font-size:18px}
+.course span{font-size:13px;color:var(--mute)}
+.course:hover{border-color:var(--main)}
+button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.q{font-size:18px;font-weight:600;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.exp{padding:12px;border-left:4px solid var(--main);background:var(--card);border-radius:4px;margin:12px 0}
+.go{width:100%;padding:13px;border:0;border-radius:8px;background:var(--main);color:var(--main-ink);font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.link{background:none;border:0;color:var(--main);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--main)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.item.ok{border-left:5px solid var(--ok)}
+.item.bad{border-left:5px solid var(--bad)}
+.big{font:700 44px/1 Georgia,serif;margin:8px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ---- QUESTION BANK: add more questions here. Format: [question, [options], correctIndex, explanation]
+var BANK={
+BIO:{code:"BIO 101",name:"General Biology",qs:[
+["What is the basic structural and functional unit of life?",["Tissue","Cell","Organ","Atom"],1,"The cell is the smallest unit that can carry out all life processes."],
+["Which organelle is the site of photosynthesis?",["Mitochondrion","Ribosome","Chloroplast","Nucleus"],2,"Chloroplasts contain chlorophyll, which captures light energy."],
+["Which organelle is called the powerhouse of the cell?",["Golgi body","Mitochondrion","Lysosome","Vacuole"],1,"Mitochondria release energy (ATP) during respiration."],
+["Cell theory was proposed by Schleiden and which other scientist?",["Schwann","Hooke","Darwin","Mendel"],0,"Matthias Schleiden and Theodor Schwann proposed that all living things are made of cells."]]},
+MTH:{code:"MTH 101",name:"Elementary Mathematics I",qs:[
+["If A = {1, 2, 3} and B = {3, 4}, what is A ∪ B?",["{3}","{1, 2}","{1, 2, 3, 4}","{4}"],2,"The union contains every element found in A or B, with 3 listed once."],
+["Solve x² − 5x + 6 = 0.",["x = 2 or 3","x = −2 or −3","x = 1 or 6","x = 5 or 1"],0,"Factorise: (x − 2)(x − 3) = 0, so x = 2 or x = 3."],
+["What is log₁₀ 1000?",["10","2","3","100"],2,"10³ = 1000, so the logarithm is 3."],
+["What is the sum of the angles in a triangle?",["90°","180°","270°","360°"],1,"The interior angles of any triangle add up to 180°."]]},
+PHY:{code:"PHY 101",name:"General Physics I",qs:[
+["What is the SI unit of force?",["Joule","Watt","Newton","Pascal"],2,"Force is measured in newtons (N), where 1 N = 1 kg·m/s²."],
+["A car starts from rest and accelerates at 2 m/s² for 5 s. What is its final velocity?",["5 m/s","7 m/s","10 m/s","25 m/s"],2,"v = u + at = 0 + (2 × 5) = 10 m/s."],
+["Which of these is a vector quantity?",["Mass","Time","Speed","Velocity"],3,"Velocity has both magnitude and direction. Mass, time and speed have magnitude only."],
+["What is the approximate acceleration due to gravity on Earth?",["9.8 m/s²","98 m/s²","0.98 m/s²","1.6 m/s²"],0,"g is about 9.8 m/s² near Earth's surface."]]},
+CHM:{code:"CHM 101",name:"General Chemistry I",qs:[
+["What is the atomic number of carbon?",["4","6","8","12"],1,"Carbon has 6 protons, so its atomic number is 6."],
+["Which of these is a noble gas?",["Oxygen","Nitrogen","Neon","Chlorine"],2,"Neon is in Group 18, the noble gases, which are very unreactive."],
+["What is the pH of a neutral solution at 25 °C?",["0","7","10","14"],1,"Pure water is neutral with a pH of 7."],
+["What is the value of Avogadro's number?",["6.02 × 10²³","3.0 × 10⁸","1.6 × 10⁻¹⁹","9.8 × 10⁰"],0,"One mole contains 6.02 × 10²³ particles."]]},
+COS:{code:"COS 101",name:"Introduction to Computing",qs:[
+["What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Central Program Utility","Core Processing Unit"],0,"The CPU is the brain of the computer that executes instructions."],
+["What is the binary form of the decimal number 5?",["100","110","101","111"],2,"5 = 4 + 1, which is 101 in binary."],
+["Which of these is an input device?",["Monitor","Printer","Speaker","Keyboard"],3,"A keyboard sends data into the computer. The others output data."],
+["Who is known as the father of the computer?",["Charles Babbage","Alan Turing","Bill Gates","Steve Jobs"],0,"Charles Babbage designed the Analytical Engine, an early mechanical computer."]]},
+GST:{code:"GST 101",name:"Use of English",qs:[
+["Choose the correct sentence.",["Neither of the boys were present.","Neither of the boys was present.","Neither of the boys are present.","Neither of the boys be present."],1,"\"Neither\" is singular, so it takes the singular verb \"was\"."],
+["Choose the word closest in meaning to \"abundant\".",["Scarce","Plentiful","Tiny","Costly"],1,"Abundant means existing in large quantities, which is plentiful."],
+["What is the plural of \"criterion\"?",["Criterions","Criterias","Criteria","Criterium"],2,"Criterion comes from Greek and its plural is criteria."],
+["What part of speech is \"quickly\" in: She ran quickly?",["Adjective","Noun","Verb","Adverb"],3,"\"Quickly\" describes how she ran, so it is an adverb."]]}
+};
+var S={view:"home",course:null,i:0,score:0,picked:null,run:[],hist:[],filter:"missed"};
+try{var h=localStorage.getItem("pq_hist");if(h)S.hist=JSON.parse(h)}catch(e){}
+function save(){try{localStorage.setItem("pq_hist",JSON.stringify(S.hist.slice(-300)))}catch(e){}}
+function go(v){S.view=v;draw()}
+function start(c){var qs=BANK[c].qs.slice().sort(function(){return Math.random()-.5});S.course=c;S.run=qs;S.i=0;S.score=0;S.picked=null;go("quiz")}
+function pick(n){if(S.picked!==null)return;var q=S.run[S.i];S.picked=n;var right=n===q[2];if(right)S.score++;
+S.hist.push({c:BANK[S.course].code,q:q[0],o:q[1],p:n,a:q[2],e:q[3]});save();draw()}
+function next(){if(S.i+1>=S.run.length){go("done")}else{S.i++;S.picked=null;draw()}}
+function setF(f){S.filter=f;draw()}
+function clearH(){S.hist=[];save();draw()}
+function nav(){return '<div class="bar"><button class="tab'+(S.view!=="review"?' on':'')+'" onclick="go(\'home\')">Practice</button><button class="tab'+(S.view==="review"?' on':'')+'" onclick="go(\'review\')">Review</button></div>'}
+function draw(){var a=document.getElementById("app"),h="";
+if(S.view==="home"){h='<h1>FUOYE PQ Practice</h1><p class="mute">100-level past-question practice. Pick a course to start.</p>'+nav()+'<div class="grid">';
+for(var k in BANK){h+='<button class="course" onclick="start(\''+k+'\')"><b>'+BANK[k].code+'</b><span>'+BANK[k].name+'<br>'+BANK[k].qs.length+' questions</span></button>'}h+='</div>'}
+else if(S.view==="quiz"){var q=S.run[S.i],n=S.run.length;
+h='<div class="row"><button class="link" onclick="go(\'home\')">Exit</button><span class="mute">'+BANK[S.course].code+' · Question '+(S.i+1)+' of '+n+'</span></div><div class="prog"><i style="width:'+(S.i/n*100)+'%"></i></div><p class="q">'+q[0]+'</p>';
+q[1].forEach(function(o,j){var c="",d="";if(S.picked!==null){d=" disabled";if(j===q[2])c=" ok";else if(j===S.picked)c=" bad"}
+h+='<button class="opt'+c+'"'+d+' onclick="pick('+j+')">'+o+'</button>'});
+if(S.picked!==null){h+='<div class="exp"><b>'+(S.picked===q[2]?"Correct.":"Not quite.")+'</b> '+q[3]+'</div><button class="go" onclick="next()">'+(S.i+1>=n?"See result":"Next question")+'</button>'}}
+else if(S.view==="done"){var n2=S.run.length;h='<h1>Result</h1><div class="big">'+S.score+' / '+n2+'</div><p>'+(S.score===n2?"Perfect score in "+BANK[S.course].code+".":S.score>=n2/2?"Good work. Review your missed questions to lock them in.":"Keep going. Open Review to study what you missed.")+'</p><button class="go" onclick="start(\''+S.course+'\')">Try again</button><button class="go" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="setF(\'missed\');go(\'review\')">Review answers</button><button class="link" onclick="go(\'home\')">Back to courses</button>'}
+else{var f=S.filter,list=S.hist.filter(function(x){return f==="missed"?x.p!==x.a:x.p===x.a}).reverse();
+h='<h1>Review</h1>'+nav()+'<div class="bar"><button class="tab'+(f==="missed"?' on':'')+'" onclick="setF(\'missed\')">Missed</button><button class="tab'+(f==="correct"?' on':'')+'" onclick="setF(\'correct\')">Correct</button></div>';
+if(!list.length)h+='<p class="mute">Nothing here yet. Answer some questions in Practice and they will show up here.</p>';
+list.forEach(function(x){var r=x.p===x.a;h+='<div class="item '+(r?'ok':'bad')+'"><div class="mute">'+x.c+'</div><p><b>'+x.q+'</b></p>'+(r?'':'<p>Your answer: '+x.o[x.p]+'</p>')+'<p>Correct answer: <b>'+x.o[x.a]+'</b></p><p class="mute" style="margin:0">'+x.e+'</p></div>'});
+if(S.hist.length)h+='<button class="link" onclick="clearH()">Clear review history</button>'}
+a.innerHTML=h;window.scrollTo(0,0)}
+draw();
+</script>
+</body>
+</html>
