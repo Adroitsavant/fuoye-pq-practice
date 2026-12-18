@@ -41,49 +41,83 @@ button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
 .item.bad{border-left:5px solid var(--bad)}
 .big{font:700 44px/1 Georgia,serif;margin:8px 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.in{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.tm{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
 // ---- QUESTION BANK: add more questions here. Format: [question, [options], correctIndex, explanation]
+// "min" is the time limit in minutes for that course.
 var BANK={
-BIO:{code:"BIO 101",name:"General Biology",qs:[
+BIO:{code:"BIO 101",name:"General Biology",min:30,qs:[
 ["What is the basic structural and functional unit of life?",["Tissue","Cell","Organ","Atom"],1,"The cell is the smallest unit that can carry out all life processes."],
 ["Which organelle is the site of photosynthesis?",["Mitochondrion","Ribosome","Chloroplast","Nucleus"],2,"Chloroplasts contain chlorophyll, which captures light energy."],
 ["Which organelle is called the powerhouse of the cell?",["Golgi body","Mitochondrion","Lysosome","Vacuole"],1,"Mitochondria release energy (ATP) during respiration."],
 ["Cell theory was proposed by Schleiden and which other scientist?",["Schwann","Hooke","Darwin","Mendel"],0,"Matthias Schleiden and Theodor Schwann proposed that all living things are made of cells."]]},
-MTH:{code:"MTH 101",name:"Elementary Mathematics I",qs:[
+MTH:{code:"MTH 101",name:"Elementary Mathematics I",min:40,qs:[
 ["If A = {1, 2, 3} and B = {3, 4}, what is A ∪ B?",["{3}","{1, 2}","{1, 2, 3, 4}","{4}"],2,"The union contains every element found in A or B, with 3 listed once."],
 ["Solve x² − 5x + 6 = 0.",["x = 2 or 3","x = −2 or −3","x = 1 or 6","x = 5 or 1"],0,"Factorise: (x − 2)(x − 3) = 0, so x = 2 or x = 3."],
 ["What is log₁₀ 1000?",["10","2","3","100"],2,"10³ = 1000, so the logarithm is 3."],
 ["What is the sum of the angles in a triangle?",["90°","180°","270°","360°"],1,"The interior angles of any triangle add up to 180°."]]},
-PHY:{code:"PHY 101",name:"General Physics I",qs:[
-["What is the SI unit of force?",["Joule","Watt","Newton","Pascal"],2,"Force is measured in newtons (N), where 1 N = 1 kg·m/s²."],
-["A car starts from rest and accelerates at 2 m/s² for 5 s. What is its final velocity?",["5 m/s","7 m/s","10 m/s","25 m/s"],2,"v = u + at = 0 + (2 × 5) = 10 m/s."],
-["Which of these is a vector quantity?",["Mass","Time","Speed","Velocity"],3,"Velocity has both magnitude and direction. Mass, time and speed have magnitude only."],
-["What is the approximate acceleration due to gravity on Earth?",["9.8 m/s²","98 m/s²","0.98 m/s²","1.6 m/s²"],0,"g is about 9.8 m/s² near Earth's surface."]]},
-CHM:{code:"CHM 101",name:"General Chemistry I",qs:[
+PHY:{code:"PHY 101",name:"General Physics I",min:40,qs:[
+["The Cartesian coordinates of a point in the xy-plane are (x, y) = (3.50 m, 2.50 m). Find the polar coordinates of the point.",["r = 5.30, θ = 55.5°","r = 2.30, θ = 25.5°","r = 4.30, θ = 35.5°","r = 3.30, θ = 45.5°"],2,"r = √(3.5² + 2.5²) = 4.30 and θ = tan⁻¹(2.5 ÷ 3.5) = 35.5°."],
+["Which branch of classical mechanics describes the motion of bodies without considering the causes of motion?",["Heat","Light","Kinematics","Relativity"],2,"Kinematics describes motion only. Dynamics studies the causes (forces)."],
+["The average velocity of an object is its displacement divided by the total time taken.",["True","False","None of the above","All of the above"],0,"Average velocity = displacement ÷ total time."],
+["A car travels at 28.0 m/s. Is the driver exceeding the 55 miles/hour speed limit?",["No, 52.6 mi/h","Yes, 62.6 mi/h","Yes, 51.8 mi/h","Yes, 70 mi/h"],1,"28.0 m/s × 2.237 = 62.6 mi/h, which is above 55 mi/h."],
+["An airplane accelerates down a runway at 3.20 m/s² for 32.8 s until it lifts off. Determine the distance travelled before takeoff.",["1730 m","1740 m","1750 m","1720 m"],3,"d = ½at² = ½ × 3.20 × 32.8² ≈ 1720 m (starting from rest)."],
+["A car starts from rest and accelerates uniformly over 5.21 s for a distance of 110 m. Determine its acceleration.",["8.10 m/s²","8.20 m/s²","9.10 m/s²","2.10 m/s²"],0,"a = 2d ÷ t² = 220 ÷ 5.21² = 8.10 m/s²."],
+["Charles free falls for 2.6 s on the Giant Drop. What is his final velocity and how far does he fall? (g = 9.8 m/s²)",["−33.3 m, −26 m/s","−33.1 m, −25.5 m/s","−31.3 m, −26 m/s","−43.3 m, −26.1 m/s"],1,"v = gt = 9.8 × 2.6 = 25.5 m/s and d = ½gt² = 33.1 m. Both are negative because the motion is downward."],
+["A race car accelerates uniformly from 18.5 m/s to 46.1 m/s in 2.47 s. Determine its acceleration and the distance travelled.",["11.5 m/s², 89.8 m","11.4 m/s², 80 m","11.2 m/s², 79.8 m","21.2 m/s², 11 m"],2,"a = (46.1 − 18.5) ÷ 2.47 = 11.2 m/s². d = ½(18.5 + 46.1) × 2.47 = 79.8 m. The final speed was missing from the printed question."],
+["A feather is dropped on the moon from 1.40 m. The acceleration of gravity on the moon is 1.67 m/s². Determine the time to fall.",["1.29 s","1.29 s","1.40 s","2.0 s"],0,"t = √(2h ÷ g) = √(2.80 ÷ 1.67) ≈ 1.29 s. Options (a) and (b) look identical in the scan, so check your paper."],
+["A rocket sled accelerates to 444 m/s in 1.83 s. What distance does the sled travel?",["406 m","506 m","606 m","607 m"],0,"d = ½(0 + 444) × 1.83 = 406 m (starting from rest)."],
+["A bike accelerates uniformly from rest to 7.10 m/s over a distance of 35.4 m. Determine its acceleration.",["0.812 m/s²","0.512 m/s²","0.612 m/s²","0.712 m/s²"],3,"a = v² ÷ 2d = 7.10² ÷ 70.8 = 0.712 m/s²."],
+["A plane needs a takeoff speed of 65 m/s and its minimum acceleration is 3 m/s². What is the minimum runway length?",["709 m","809 m","704 m","304 m"],2,"d = v² ÷ 2a = 65² ÷ 6 = 704 m."],
+["A car travelling at 22.4 m/s skids to a stop in 2.5 s. Determine the skidding distance.",["20 m","28.6 m","39 m","16.6 m"],1,"d = ½ × 22.4 × 2.5 = 28 m. The closest option is 28.6 m, which comes from the original textbook time of 2.55 s."],
+["An antelope can jump to a height of 2.62 m. Determine its takeoff speed.",["7.17 m/s","8.18 m/s","4.2 m/s","3.2 m/s"],0,"v = √(2gh) = √(2 × 9.8 × 2.62) = 7.17 m/s."],
+["Akeem Olajuwon has a vertical leap of 1.29 m. What is his takeoff speed and his hang time (total time up and back down)?",["5.9 m/s, 4 s","4.03 m/s, 2 s","5.03 m/s, 1.03 s","6.03 m/s, s"],2,"v = √(2gh) = 5.03 m/s and hang time = 2v ÷ g = 1.03 s."],
+["A bullet leaves a rifle at 521 m/s. It moves 0.840 m through the barrel with uniform acceleration. Determine its acceleration.",["1.62 × 10⁵ m/s²","3.0 × 10⁵ m/s²","4.4 × 10⁵ m/s²","3.2 × 10⁵ m/s²"],0,"a = v² ÷ 2d = 521² ÷ 1.68 = 1.62 × 10⁵ m/s²."],
+["A baseball thrown straight up has a hang time of 6.25 s. Determine the height it rises before reaching its peak. (Rise time is half the hang time.)",["119.3 m","320.2 m","430 m","48 m"],3,"Rise time = 3.125 s, so h = ½gt² = ½ × 9.8 × 3.125² ≈ 48 m."],
+["The observation desk of a tall skyscraper is 370 m above the street. Determine the time for a penny to free fall from the deck to the street.",["8.23 s","9.93 s","8.69 s","7.2 s"],2,"t = √(2d ÷ g) = √(740 ÷ 9.8) = 8.69 s."],
+["A bullet moving at 367 m/s embeds into moist clay and penetrates 0.0621 m. Determine its acceleration in the clay (uniform).",["1.08 × 10⁶ m/s²","2.08 × 10⁶ m/s²","4.08 × 10⁶ m/s²","2.28 × 10⁶ m/s²"],0,"a = v² ÷ 2d = 367² ÷ 0.1242 = 1.08 × 10⁶ m/s² (a deceleration)."],
+["A stone dropped into a deep well is heard to hit the water 3.41 s later. Determine the depth of the well.",["65 m","−55.0 m","−47.3 m","42 m"],1,"Ignoring the sound's travel time, d = ½gt² = ½ × 9.8 × 3.41² ≈ 57 m. The closest printed option is −55.0 m, so check your paper for the exact answer."],
+["A Jaguar left skid marks 290 m long and skidded to a stop with constant acceleration of −3.90 m/s². Determine its speed before it began to skid.",["40.1 m/s","30.7 m/s","56.3 m/s","47.6 m/s"],3,"v = √(2ad) = √(2 × 3.90 × 290) = 47.6 m/s."],
+["A plane has a takeoff speed of 88 m/s and needs 1365 m to reach it. Determine its acceleration and the time required.",["2.86 m/s², 30.8 s","3.86 m/s², 30.8 s","4.86 m/s², 36.8 s","28.6 m/s², 10.8 s"],0,"a = v² ÷ 2d ≈ 2.84 m/s² and t = 2d ÷ v ≈ 31.0 s. Option (a) is the closest."],
+["A dragster accelerates to a speed of 112 m/s over a distance of 298 m. Determine the acceleration (assume uniform).",["1.8 m/s²","5.8 m/s²","15.8 m/s²","14.8 m/s²"],2,"As printed (298 m), a = v² ÷ 2d = 21.1 m/s², which is not an option. With 398 m the answer is 15.8 m/s², so (c) is the intended answer."],
+["With what speed in miles/hr (1 m/s = 2.23 mi/hr) must an object be thrown to reach a height of 91 m? Assume negligible air resistance.",["53 m/s, 6 mi/hr","42.3 m/s, 94.4 mi/hr","3 m/s, 6.9 mi/hr","5 m/s, 16 mi/hr"],1,"v = √(2gh) = √(2 × 9.8 × 91) ≈ 42.2 m/s, and 42.2 × 2.23 ≈ 94 mi/hr."]]},
+CHM:{code:"CHM 101",name:"General Chemistry I",min:35,qs:[
 ["What is the atomic number of carbon?",["4","6","8","12"],1,"Carbon has 6 protons, so its atomic number is 6."],
 ["Which of these is a noble gas?",["Oxygen","Nitrogen","Neon","Chlorine"],2,"Neon is in Group 18, the noble gases, which are very unreactive."],
 ["What is the pH of a neutral solution at 25 °C?",["0","7","10","14"],1,"Pure water is neutral with a pH of 7."],
 ["What is the value of Avogadro's number?",["6.02 × 10²³","3.0 × 10⁸","1.6 × 10⁻¹⁹","9.8 × 10⁰"],0,"One mole contains 6.02 × 10²³ particles."]]},
-COS:{code:"COS 101",name:"Introduction to Computing",qs:[
+COS:{code:"COS 101",name:"Introduction to Computing",min:25,qs:[
 ["What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Central Program Utility","Core Processing Unit"],0,"The CPU is the brain of the computer that executes instructions."],
 ["What is the binary form of the decimal number 5?",["100","110","101","111"],2,"5 = 4 + 1, which is 101 in binary."],
 ["Which of these is an input device?",["Monitor","Printer","Speaker","Keyboard"],3,"A keyboard sends data into the computer. The others output data."],
 ["Who is known as the father of the computer?",["Charles Babbage","Alan Turing","Bill Gates","Steve Jobs"],0,"Charles Babbage designed the Analytical Engine, an early mechanical computer."]]},
-GST:{code:"GST 101",name:"Use of English",qs:[
+GST:{code:"GST 101",name:"Use of English",min:20,qs:[
 ["Choose the correct sentence.",["Neither of the boys were present.","Neither of the boys was present.","Neither of the boys are present.","Neither of the boys be present."],1,"\"Neither\" is singular, so it takes the singular verb \"was\"."],
 ["Choose the word closest in meaning to \"abundant\".",["Scarce","Plentiful","Tiny","Costly"],1,"Abundant means existing in large quantities, which is plentiful."],
 ["What is the plural of \"criterion\"?",["Criterions","Criterias","Criteria","Criterium"],2,"Criterion comes from Greek and its plural is criteria."],
 ["What part of speech is \"quickly\" in: She ran quickly?",["Adjective","Noun","Verb","Adverb"],3,"\"Quickly\" describes how she ran, so it is an adverb."]]}
 };
-var S={view:"home",course:null,i:0,score:0,picked:null,run:[],hist:[],filter:"missed"};
-try{var h=localStorage.getItem("pq_hist");if(h)S.hist=JSON.parse(h)}catch(e){}
-function save(){try{localStorage.setItem("pq_hist",JSON.stringify(S.hist.slice(-300)))}catch(e){}}
-function go(v){S.view=v;draw()}
-function start(c){var qs=BANK[c].qs.slice().sort(function(){return Math.random()-.5});S.course=c;S.run=qs;S.i=0;S.score=0;S.picked=null;go("quiz")}
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S={view:"auth",course:null,i:0,score:0,picked:null,run:[],hist:[],filter:"missed",mode:"in",err:"",end:0,up:false},T=null,U=ld("pq_user",null);
+if(U){S.hist=ld("pq_hist_"+U,[]);S.view="home"}
+function save(){sv("pq_hist_"+U,S.hist.slice(-300))}
+function hh(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
+async function auth(){var n=document.getElementById("u").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,""),p=document.getElementById("p").value;
+if(n.length<3||p.length<4){S.err="Username needs 3 or more letters or numbers, and the password needs 4 or more characters.";return draw()}
+var us=ld("pq_users",{}),hs=await hh(n+":"+p);
+if(S.mode==="up"){if(us[n]){S.err="That username is taken.";return draw()}us[n]=hs;sv("pq_users",us)}
+else if(us[n]!==hs){S.err="Wrong username or password.";return draw()}
+U=n;sv("pq_user",n);S.hist=ld("pq_hist_"+n,[]);S.err="";go("home")}
+function out(){clearInterval(T);U=null;sv("pq_user",null);S.hist=[];S.view="auth";draw()}
+function tick(){var l=S.end-Date.now();if(l<=0){S.up=true;go("done");return}var m=Math.floor(l/60000),s=Math.floor(l%60000/1000),e=document.getElementById("tm");if(e){e.textContent=m+":"+("0"+s).slice(-2);e.style.color=l<60000?"var(--bad)":""}}
+function go(v){if(v!=="quiz")clearInterval(T);S.view=v;draw()}
+function start(c){var qs=BANK[c].qs.slice().sort(function(){return Math.random()-.5});S.course=c;S.run=qs;S.i=0;S.score=0;S.picked=null;S.up=false;clearInterval(T);S.end=Date.now()+BANK[c].min*60000;T=setInterval(tick,1000);go("quiz")}
 function pick(n){if(S.picked!==null)return;var q=S.run[S.i];S.picked=n;var right=n===q[2];if(right)S.score++;
 S.hist.push({c:BANK[S.course].code,q:q[0],o:q[1],p:n,a:q[2],e:q[3]});save();draw()}
 function next(){if(S.i+1>=S.run.length){go("done")}else{S.i++;S.picked=null;draw()}}
@@ -91,20 +125,21 @@ function setF(f){S.filter=f;draw()}
 function clearH(){S.hist=[];save();draw()}
 function nav(){return '<div class="bar"><button class="tab'+(S.view!=="review"?' on':'')+'" onclick="go(\'home\')">Practice</button><button class="tab'+(S.view==="review"?' on':'')+'" onclick="go(\'review\')">Review</button></div>'}
 function draw(){var a=document.getElementById("app"),h="";
-if(S.view==="home"){h='<h1>FUOYE PQ Practice</h1><p class="mute">100-level past-question practice. Pick a course to start.</p>'+nav()+'<div class="grid">';
-for(var k in BANK){h+='<button class="course" onclick="start(\''+k+'\')"><b>'+BANK[k].code+'</b><span>'+BANK[k].name+'<br>'+BANK[k].qs.length+' questions</span></button>'}h+='</div>'}
+if(S.view==="auth"){h='<h1>FUOYE PQ Practice</h1><p class="mute">'+(S.mode==="up"?"Create an account to save your progress on this device.":"Sign in to continue your practice.")+'</p><input id="u" class="in" placeholder="Username" autocomplete="username"><input id="p" class="in" type="password" placeholder="Password (4 or more characters)" autocomplete="current-password">'+(S.err?'<p style="color:var(--bad)">'+S.err+'</p>':'')+'<button class="go" onclick="auth()">'+(S.mode==="up"?"Create account":"Sign in")+'</button><button class="link" onclick="S.mode=\''+(S.mode==="up"?"in":"up")+'\';S.err=\'\';draw()">'+(S.mode==="up"?"I already have an account":"Create a new account")+'</button>'}
+else if(S.view==="home"){h='<div class="row"><h1>FUOYE PQ Practice</h1><button class="link" onclick="out()">Log out</button></div><p class="mute">Signed in as '+U+'. Pick a course to start. The timer begins as soon as you do.</p>'+nav()+'<div class="grid">';
+for(var k in BANK){h+='<button class="course" onclick="start(\''+k+'\')"><b>'+BANK[k].code+'</b><span>'+BANK[k].name+'<br>'+BANK[k].qs.length+' questions · '+BANK[k].min+' min</span></button>'}h+='</div>'}
 else if(S.view==="quiz"){var q=S.run[S.i],n=S.run.length;
-h='<div class="row"><button class="link" onclick="go(\'home\')">Exit</button><span class="mute">'+BANK[S.course].code+' · Question '+(S.i+1)+' of '+n+'</span></div><div class="prog"><i style="width:'+(S.i/n*100)+'%"></i></div><p class="q">'+q[0]+'</p>';
+h='<div class="row"><button class="link" onclick="go(\'home\')">Exit</button><span class="mute">'+BANK[S.course].code+' · Question '+(S.i+1)+' of '+n+'</span><b id="tm" class="tm"></b></div><div class="prog"><i style="width:'+(S.i/n*100)+'%"></i></div><p class="q">'+q[0]+'</p>';
 q[1].forEach(function(o,j){var c="",d="";if(S.picked!==null){d=" disabled";if(j===q[2])c=" ok";else if(j===S.picked)c=" bad"}
 h+='<button class="opt'+c+'"'+d+' onclick="pick('+j+')">'+o+'</button>'});
 if(S.picked!==null){h+='<div class="exp"><b>'+(S.picked===q[2]?"Correct.":"Not quite.")+'</b> '+q[3]+'</div><button class="go" onclick="next()">'+(S.i+1>=n?"See result":"Next question")+'</button>'}}
-else if(S.view==="done"){var n2=S.run.length;h='<h1>Result</h1><div class="big">'+S.score+' / '+n2+'</div><p>'+(S.score===n2?"Perfect score in "+BANK[S.course].code+".":S.score>=n2/2?"Good work. Review your missed questions to lock them in.":"Keep going. Open Review to study what you missed.")+'</p><button class="go" onclick="start(\''+S.course+'\')">Try again</button><button class="go" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="setF(\'missed\');go(\'review\')">Review answers</button><button class="link" onclick="go(\'home\')">Back to courses</button>'}
+else if(S.view==="done"){var n2=S.run.length;h='<h1>'+(S.up?"Time is up":"Result")+'</h1><div class="big">'+S.score+' / '+n2+'</div><p>'+(S.score===n2?"Perfect score in "+BANK[S.course].code+".":S.score>=n2/2?"Good work. Review your missed questions to lock them in.":"Keep going. Open Review to study what you missed.")+'</p><button class="go" onclick="start(\''+S.course+'\')">Try again</button><button class="go" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="setF(\'missed\');go(\'review\')">Review answers</button><button class="link" onclick="go(\'home\')">Back to courses</button>'}
 else{var f=S.filter,list=S.hist.filter(function(x){return f==="missed"?x.p!==x.a:x.p===x.a}).reverse();
 h='<h1>Review</h1>'+nav()+'<div class="bar"><button class="tab'+(f==="missed"?' on':'')+'" onclick="setF(\'missed\')">Missed</button><button class="tab'+(f==="correct"?' on':'')+'" onclick="setF(\'correct\')">Correct</button></div>';
 if(!list.length)h+='<p class="mute">Nothing here yet. Answer some questions in Practice and they will show up here.</p>';
 list.forEach(function(x){var r=x.p===x.a;h+='<div class="item '+(r?'ok':'bad')+'"><div class="mute">'+x.c+'</div><p><b>'+x.q+'</b></p>'+(r?'':'<p>Your answer: '+x.o[x.p]+'</p>')+'<p>Correct answer: <b>'+x.o[x.a]+'</b></p><p class="mute" style="margin:0">'+x.e+'</p></div>'});
 if(S.hist.length)h+='<button class="link" onclick="clearH()">Clear review history</button>'}
-a.innerHTML=h;window.scrollTo(0,0)}
+a.innerHTML=h;window.scrollTo(0,0);if(S.view==="quiz")tick()}
 draw();
 </script>
 </body>
